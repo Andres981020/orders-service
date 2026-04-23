@@ -2,10 +2,10 @@ package com.dev.mosquera.ordersservice.service.implementation;
 
 import com.dev.mosquera.ordersservice.domain.Order;
 import com.dev.mosquera.ordersservice.domain.OrderStatus;
+import com.dev.mosquera.ordersservice.dto.CreateOrderRequest;
 import com.dev.mosquera.ordersservice.repository.OrderRepository;
 import com.dev.mosquera.ordersservice.service.IOrderService;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
@@ -28,15 +28,14 @@ public class OrderService implements IOrderService {
         this.objectMapper = objectMapper;
     }
 
-    @Bean
-    public ObjectMapper objectMapper() {
-        return new ObjectMapper();
-    }
-
     @Override
-    public Order createOrder(Order orderToSave) {
-        orderToSave.setStatus(OrderStatus.CREATED);
-        orderToSave.setCreatedAt(LocalDateTime.now());
+    public Order createOrder(CreateOrderRequest request) {
+        Order orderToSave = Order.builder()
+                .customerId(request.getCustomerId())
+                .total(request.getTotal())
+                .status(OrderStatus.CREATED)
+                .createdAt(LocalDateTime.now())
+                .build();
 
         Order orderSaved = repository.save(orderToSave);
 

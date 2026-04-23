@@ -18,13 +18,17 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
+    @Column(nullable = false, length = 100)
     private String customerId;
+    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal total;
+    @Column(nullable = false)
     private LocalDateTime createdAt;
     private LocalDateTime processedAt;
+    @Column(length = 255)
     private String rejectionReason;
 }

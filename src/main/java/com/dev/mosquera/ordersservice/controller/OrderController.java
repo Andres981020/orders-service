@@ -1,7 +1,10 @@
 package com.dev.mosquera.ordersservice.controller;
 
 import com.dev.mosquera.ordersservice.domain.Order;
+import com.dev.mosquera.ordersservice.dto.CreateOrderRequest;
 import com.dev.mosquera.ordersservice.service.IOrderService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,9 +18,8 @@ public class OrderController {
     }
 
     @PostMapping("create")
-    public ResponseEntity<Order> create(@RequestBody Order orderToSave) {
-        Order orderSaved = service.createOrder(orderToSave);
-        return ResponseEntity.ok().body(orderSaved);
+    public ResponseEntity<Order> create(@Valid @RequestBody CreateOrderRequest orderRequest) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createOrder(orderRequest));
     }
 
     @PatchMapping("/{id}/status")
